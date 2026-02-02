@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Joir 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #333;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #e63946;
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.1em;
+      line-height: 1.5;
+    }
+    .heart {
+      font-size: 3em;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 30px;
+      background: #e63946;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .yes-btn {
+      box-shadow: 0 0 0 rgba(230,57,70,0.6);
+    }
+    .yes-animate {
+      animation: yesPop 1s ease-out forwards;
+    }
+    @keyframes yesPop {
+      0% { transform: scale(1); box-shadow: 0 0 0 rgba(230,57,70,0.0); }
+      40% { transform: scale(1.15); box-shadow: 0 0 25px rgba(230,57,70,0.6); }
+      70% { transform: scale(0.98); box-shadow: 0 0 40px rgba(255,105,180,0.8); }
+      100% { transform: scale(1.08); box-shadow: 0 0 60px rgba(255,182,193,1); }
+    }
+    .heart-float {
+      position: absolute;
+      font-size: 18px;
+      animation: floatUp 1.2s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-80px) scale(1.2); opacity: 0; }
+    }
+      40% { transform: scale(1.15); box-shadow: 0 0 25px rgba(230,57,70,0.6); }
+      70% { transform: scale(0.98); box-shadow: 0 0 40px rgba(255,105,180,0.8); }
+      100% { transform: scale(1.08); box-shadow: 0 0 60px rgba(255,182,193,1); }
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: #d62839;
+    }
+    .response {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #2a9d8f;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="bubble" style="margin-bottom:10px;font-style:italic;color:#555;min-height:24px;">Hi… I’m a little nervous 🙈</div>
+    <div class="heart">❤️</div>
+    <h1>Joir</h1>
+    <p>
+      I did my best to make this website, Joir…
+      It may not be perfect, but it’s made with care, effort, and honesty.
+    </p>
+    <p>
+      Would you like to spend a nice moment together for Valentine’s Day?
+      Whatever your answer is, it will be respected 💫
+    </p>
+    <div style="margin-top:20px; position: relative; height: 80px;">
+      <button id="yesBtn" class="yes-btn" onclick="answerYes()" style="position: relative; z-index:2;">Yes 💖</button>
+      <button id="noBtn" style="background:#aaa; margin-left:10px; position:absolute;">No 🤍</button>
+    </div>
+    <div class="response" id="response"></div>
+  </div>
+
+  <script>
+    function answerYes() {
+      const r = document.getElementById('response');
+      const bubble = document.getElementById('bubble');
+      const yesBtn = document.getElementById('yesBtn');
+      bubble.innerText = "Wait… really? 🥹 That means a lot.";
+      yesBtn.classList.remove('yes-animate');
+      void yesBtn.offsetWidth; // restart animation
+      yesBtn.classList.add('yes-animate');
+
+      // cute floating hearts
+      for (let i = 0; i < 12; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart-float';
+        h.innerText = '💖';
+        const rect = yesBtn.getBoundingClientRect();
+        h.style.left = rect.left + rect.width / 2 + (Math.random()*40-20) + 'px';
+        h.style.top = rect.top + window.scrollY + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }
+
+      r.style.display = 'block';
+      r.style.color = '#2a9d8f';
+      r.innerText = "You just made my day 💖";
+    }
+    function answerNo() {
+      const r = document.getElementById('response');
+      r.style.display = 'block';
+      r.style.color = '#555';
+      r.innerText = "Thank you for being honest 🤍 I respect your answer.";
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    const container = noBtn.parentElement;
+    const bubble = document.getElementById('bubble');
+
+    noBtn.addEventListener('mouseover', () => {
+      bubble.innerText = "Oh— wait! Please don’t click me 😳";
+      const maxX = container.offsetWidth - noBtn.offsetWidth;
+      const maxY = container.offsetHeight - noBtn.offsetHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });('mouseover', () => {
+      const maxX = container.offsetWidth - noBtn.offsetWidth;
+      const maxY = container.offsetHeight - noBtn.offsetHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+  </script>
+</body>
+</html>
